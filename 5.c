@@ -6,7 +6,7 @@ uint64_t part_one(FILE* file) {
     uint64_t first;
     uint64_t second;
 
-    uint64_t ranges[182][2];
+    uint64_t ranges[256][2];
     int range_i = 0;
     while (fscanf(file, "%lu-%lu", &first, &second) == 2) {
         // printf("%lu-%lu\n", first, second);
@@ -78,8 +78,8 @@ int main() {
 
     printf("part one: %lu\n", part_one(file));
 
-    fseek(file, 0, SEEK_SET);
-    printf("part two: %lu\n", part_two(file));
+    // fseek(file, 0, SEEK_SET);
+    // printf("part two: %lu\n", part_two(file));
 
     fclose(file);
 }
