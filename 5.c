@@ -78,8 +78,8 @@ int main() {
 
     printf("part one: %lu\n", part_one(file));
 
-    // fseek(file, 0, SEEK_SET);
-    // printf("part two: %lu\n", part_two(file));
+    fseek(file, 0, SEEK_SET);
+    printf("part two: %lu\n", part_two(file));
 
     fclose(file);
 }
