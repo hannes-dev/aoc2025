@@ -3,6 +3,10 @@
 #include <stdlib.h>
 #include <inttypes.h>
 
+#ifndef PART
+#define PART 3 
+#endif
+
 int part_one(FILE* file) {
     char buf[256];
 
@@ -66,11 +70,14 @@ int main() {
         fprintf(stderr, "could not open file\n");
         exit(1);
     }
+#if PART & 1
+    printf("part one:\n%d\n", part_one(file));
+#endif
 
-    printf("part one: %d\n", part_one(file));
-
+#if PART & 2
     fseek(file, 0, SEEK_SET);
-    printf("part two: %lu\n", part_two(file));
+    printf("part two:\n%d\n", part_two(file));
+#endif
 
     fclose(file);
 }

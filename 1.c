@@ -1,6 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#ifndef PART
+#define PART 3 
+#endif
+
 int part_one(FILE* file) {
     char buf[256];
 
@@ -30,7 +34,7 @@ int part_two(FILE *file) {
 
     char direction;
     int delta;
-    while (fscanf(file, "%c%d") == 2) {
+    while (fscanf(file, "%c%d", &direction, &delta) == 2) {
         if (direction == 'L') delta = -delta;
 
         int new_dial = dial + delta;
@@ -51,9 +55,19 @@ int part_two(FILE *file) {
 
 int main() {
     FILE *file = fopen("inputs/1.txt", "r");
-    printf("Part one: %d\n", part_one(file));
+    if (file == NULL) {
+        fprintf(stderr, "could not open file\n");
+        exit(1);
+    }
+#if PART & 1
+    printf("part one:\n%d\n", part_one(file));
+#endif
 
+#if PART & 2
     fseek(file, 0, SEEK_SET);
-    printf("Part two: %d\n", part_two(file));
+    printf("part two:\n%d\n", part_two(file));
+#endif
+
+    fclose(file);
 }
 
